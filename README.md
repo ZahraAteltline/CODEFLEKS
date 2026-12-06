@@ -207,6 +207,3 @@ Semua endpoint berawalan `/api`.
 
 Saran dan perbaikan dipersilakan lewat _issue_ atau _pull request_. Sebelum mengirim perubahan, jalankan `npm run lint`, `npm run build`, dan kedua pemeriksa konten di folder `codefleks_frontend`.
 
-## Lisensi
-
-_Tentukan lisensi proyek ini (misalnya MIT) dan tambahkan berkas `LICENSE`._
