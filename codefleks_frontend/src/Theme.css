@@ -1,0 +1,418 @@
+/* Mode terang / gelap. Variabel --bg-*, --bd-*, --tx-* dibuat otomatis dari warna asli di App.css
+   dan PlaygroundPage.css, sehingga tampilan terang tidak berubah. */
+:root {
+  --surface: #ffffff;
+  --blue-text: #174d83;
+  --brown-text: #713328;
+  --error-text: #bd3006;
+  --highlight: #fff1c9;
+  --hover-tint: rgba(255, 255, 255, 0.65);
+  --bd-94a3b8: #94a3b8;
+  --bd-a8c3dc: #a8c3dc;
+  --bd-b8cbdc: #b8cbdc;
+  --bd-cbd5e1: #cbd5e1;
+  --bd-d0c9bb: #d0c9bb;
+  --bd-d4cbb9: #d4cbb9;
+  --bd-d9c8ad: #d9c8ad;
+  --bd-e2e8f0: #e2e8f0;
+  --bd-e7ca70: #e7ca70;
+  --bd-ead6b0: #ead6b0;
+  --bd-efb18e: #efb18e;
+  --bg-c7d2fe: #c7d2fe;
+  --bg-d1fae5: #d1fae5;
+  --bg-dfd4c3: #dfd4c3;
+  --bg-e0e7ff: #e0e7ff;
+  --bg-e2e8f0: #e2e8f0;
+  --bg-e8e2d6: #e8e2d6;
+  --bg-e9e1d2: #e9e1d2;
+  --bg-eaf1f7: #eaf1f7;
+  --bg-eee5d5: #eee5d5;
+  --bg-f0eee8: #f0eee8;
+  --bg-f0f5f9: #f0f5f9;
+  --bg-f1f5f9: #f1f5f9;
+  --bg-f8fafc: #f8fafc;
+  --bg-fff0d2: #fff0d2;
+  --bg-fff0e7: #fff0e7;
+  --bg-fff3d7: #fff3d7;
+  --bg-fff3db: #fff3db;
+  --bg-fff6d9: #fff6d9;
+  --bg-fff6e5: #fff6e5;
+  --tx-059669: #059669;
+  --tx-1e293b: #1e293b;
+  --tx-312e81: #312e81;
+  --tx-333333: #333333;
+  --tx-334155: #334155;
+  --tx-4338ca: #4338ca;
+  --tx-475569: #475569;
+  --tx-64748b: #64748b;
+  --tx-8d867a: #8d867a;
+  --tx-aaa092: #aaa092;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cream: #17110d;
+  --light: #211812;
+  --surface: #2a2018;
+  --dark: #efe6d6;
+  --muted: #b9ae9c;
+  --border: #5c4520;
+  --tea: #4a3b2c;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --blue-text: #8fbdf0;
+  --brown-text: #f0c9a0;
+  --error-text: #ff8a65;
+  --highlight: #4a3a14;
+  --hover-tint: rgba(255, 255, 255, 0.08);
+  --bd-94a3b8: #4f5865;
+  --bd-a8c3dc: #374b5d;
+  --bd-b8cbdc: #384754;
+  --bd-cbd5e1: #353e4a;
+  --bd-d0c9bb: #504b40;
+  --bd-d4cbb9: #524b3e;
+  --bd-d9c8ad: #5a4d3a;
+  --bd-e2e8f0: #2b333f;
+  --bd-e7ca70: #7c6a32;
+  --bd-ead6b0: #5c4c2d;
+  --bd-efb18e: #6f432a;
+  --bg-c7d2fe: #0f1737;
+  --bg-d1fae5: #113121;
+  --bg-dfd4c3: #332d23;
+  --bg-e0e7ff: #0b132d;
+  --bg-e2e8f0: #191f25;
+  --bg-e8e2d6: #2b261e;
+  --bg-e9e1d2: #2d271d;
+  --bg-eaf1f7: #141c23;
+  --bg-eee5d5: #2c261a;
+  --bg-f0eee8: #22201a;
+  --bg-f0f5f9: #131a20;
+  --bg-f1f5f9: #13191f;
+  --bg-f8fafc: #11171c;
+  --bg-fff0d2: #33260d;
+  --bg-fff0e7: #2a160b;
+  --bg-fff3d7: #31260c;
+  --bg-fff3db: #2f230c;
+  --bg-fff6d9: #30270c;
+  --bg-fff6e5: #2b200b;
+  --tx-059669: #52d6aa;
+  --tx-1e293b: #d4dce9;
+  --tx-312e81: #9896d9;
+  --tx-333333: #dbdbdb;
+  --tx-334155: #c7d0dd;
+  --tx-4338ca: #8a83de;
+  --tx-475569: #bcc5d2;
+  --tx-64748b: #aab3c2;
+  --tx-8d867a: #b8b4ad;
+  --tx-aaa092: #aaa092;
+}
+
+body { transition: background-color 0.25s ease, color 0.25s ease; }
+
+.theme-toggle { font-size: 1rem; line-height: 1; }
+
+/* ========================================
+CONTACT PAGE - TATA LETAK RAPI & SEJAJAR
+======================================== */
+
+.page-content .cfx-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.9fr) minmax(320px, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.page-content .cfx-card {
+  margin: 0 !important;
+  padding: 28px !important;
+  text-align: left !important;
+  background: var(--light, #fffaf0) !important;
+  border: 2px solid var(--border, #e3b95c) !important;
+  border-radius: 22px !important;
+}
+
+.page-content .cfx-card h2 {
+  margin: 0 0 6px !important;
+  color: var(--blue-text, #174d83) !important;
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+}
+
+.page-content .cfx-subtitle {
+  margin: 0 0 20px !important;
+  color: var(--muted, #746e63) !important;
+  font-size: 0.84rem !important;
+  line-height: 1.6 !important;
+}
+
+.page-content .cfx-email-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 14px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  background: var(--bg-fff6e5, #fff6e5) !important;
+  border: 1.5px solid var(--bd-ead6b0, #ead6b0) !important;
+}
+
+.page-content .cfx-email-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--yellow, #ffb52f) !important;
+  color: var(--brown, #713328) !important;
+  font-size: 1.2rem;
+}
+
+.page-content .cfx-email-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px;
+  min-width: 0;
+}
+
+.page-content .cfx-email-label {
+  color: var(--brown-text, #713328) !important;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.page-content .cfx-email-value {
+  color: var(--blue-text, #174d83) !important;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.page-content .cfx-email-value:hover {
+  text-decoration: underline;
+}
+
+.page-content .cfx-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px;
+  width: 100% !important;
+}
+
+.page-content .cfx-row-2 {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.page-content .cfx-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px;
+  width: 100% !important;
+  min-width: 0;
+}
+
+.page-content .cfx-group label {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  color: var(--brown-text, #713328) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+}
+
+.page-content .cfx-group input,
+.page-content .cfx-group textarea {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid var(--bd-d9c8ad, #d9c8ad) !important;
+  background: var(--surface, #ffffff) !important;
+  color: var(--dark, #383838) !important;
+  font-family: "Poppins", sans-serif !important;
+  font-size: 0.85rem !important;
+  line-height: 1.5 !important;
+}
+
+.page-content .cfx-group textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.page-content .cfx-group input:focus,
+.page-content .cfx-group textarea:focus {
+  outline: none !important;
+  border-color: var(--orange, #e83d08) !important;
+  box-shadow: 0 0 0 3px rgba(232, 61, 8, 0.14) !important;
+}
+
+.page-content .cfx-btn {
+  width: 100% !important;
+  margin-top: 4px !important;
+  background: var(--orange, #e83d08) !important;
+  color: #ffffff !important;
+  border: 2px solid transparent !important;
+  box-shadow: 0 5px 0 var(--orange-dark, #bd3006) !important;
+}
+
+.page-content .cfx-btn:hover {
+  background: var(--orange-dark, #bd3006) !important;
+}
+
+.page-content .cfx-msg {
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+}
+
+.page-content .cfx-msg-error {
+  background: rgba(232, 61, 8, 0.12) !important;
+  color: var(--orange, #e83d08) !important;
+}
+
+.page-content .cfx-msg-ok {
+  background: rgba(23, 77, 131, 0.14) !important;
+  color: var(--blue-text, #174d83) !important;
+}
+
+@media (max-width: 850px) {
+  .page-content .cfx-contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .page-content .cfx-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+DARK MODE - VIDEO, MATERI, EDITOR & KUIS
+======================================== */
+
+html[data-theme="dark"] .page-content,
+html[data-theme="dark"] .page-content section,
+html[data-theme="dark"] .page-content article {
+  color: var(--dark, #efe6d6);
+}
+
+html[data-theme="dark"] [class*="card"],
+html[data-theme="dark"] [class*="box"],
+html[data-theme="dark"] [class*="panel"],
+html[data-theme="dark"] [class*="modal"],
+html[data-theme="dark"] [class*="quiz"],
+html[data-theme="dark"] [class*="lesson-step"],
+html[data-theme="dark"] [class*="editor-wrapper"] {
+  background-color: var(--light, #211812);
+  border-color: var(--border, #5c4520);
+  color: var(--dark, #efe6d6);
+}
+
+html[data-theme="dark"] .page-content h1,
+html[data-theme="dark"] .page-content h2,
+html[data-theme="dark"] .page-content h3,
+html[data-theme="dark"] .page-content h4,
+html[data-theme="dark"] .page-content strong {
+  color: var(--dark, #efe6d6);
+}
+
+html[data-theme="dark"] .page-content p,
+html[data-theme="dark"] .page-content li,
+html[data-theme="dark"] .page-content label,
+html[data-theme="dark"] .page-content legend,
+html[data-theme="dark"] .page-content small,
+html[data-theme="dark"] .page-content .muted-note {
+  color: var(--tx-334155, #d4dce9);
+}
+
+html[data-theme="dark"] [class*="status-badge"],
+html[data-theme="dark"] [class*="badge-status"],
+html[data-theme="dark"] [class*="step-badge"] {
+  background-color: var(--surface, #2a2018);
+  color: var(--dark, #efe6d6);
+  border-color: var(--border, #5c4520);
+}
+
+html[data-theme="dark"] .quiz-option,
+html[data-theme="dark"] .option-item,
+html[data-theme="dark"] .choice-btn,
+html[data-theme="dark"] [class*="quiz-option"],
+html[data-theme="dark"] [class*="option-card"],
+html[data-theme="dark"] [class*="answer-option"],
+html[data-theme="dark"] [class*="quiz"] label,
+html[data-theme="dark"] [class*="question"] label {
+  background-color: var(--surface, #2a2018);
+  border-color: var(--border, #5c4520);
+  color: var(--dark, #efe6d6);
+}
+
+html[data-theme="dark"] .quiz-option:hover,
+html[data-theme="dark"] .option-item:hover,
+html[data-theme="dark"] .choice-btn:hover,
+html[data-theme="dark"] [class*="quiz-option"]:hover,
+html[data-theme="dark"] [class*="option-card"]:hover {
+  background-color: var(--tea, #4a3b2c);
+  border-color: var(--yellow, #ffb52f);
+}
+
+html[data-theme="dark"] [class*="feedback"],
+html[data-theme="dark"] [class*="result-box"],
+html[data-theme="dark"] [class*="summary-box"],
+html[data-theme="dark"] [class*="note-box"] {
+  background-color: var(--light, #211812);
+  border-color: var(--border, #5c4520);
+  color: var(--dark, #efe6d6);
+}
+
+html[data-theme="dark"] .page-content pre,
+html[data-theme="dark"] .page-content code:not(pre code) {
+  background-color: var(--bg-f1f5f9, #13191f);
+  color: var(--dark, #efe6d6);
+  border-color: var(--bd-cbd5e1, #353e4a);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: var(--surface, #2a2018);
+  color: var(--dark, #efe6d6);
+  border-color: var(--bd-d9c8ad, #5a4d3a);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--muted, #b9ae9c);
+  opacity: 0.85;
+}
+
+html[data-theme="dark"] button:not(.btn-primary) {
+  color: var(--dark, #efe6d6);
+}
+
+html[data-theme="dark"] iframe,
+html[data-theme="dark"] .live-preview,
+html[data-theme="dark"] .preview-frame,
+html[data-theme="dark"] [class*="live-preview"],
+html[data-theme="dark"] [class*="preview-box"],
+html[data-theme="dark"] [class*="preview-content"] {
+  background-color: #ffffff;
+  color: #1e293b;
+}

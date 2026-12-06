@@ -1,0 +1,44 @@
+/* Blok notasi algoritma (pseudocode + flowchart) */
+.algo-note {
+  margin-top: 22px;
+  padding: 20px;
+  border: 2px dashed var(--yellow, #ffb52f);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+}
+.algo-note h3 { margin: 0 0 8px; color: var(--blue-text, #1b4f85); font-size: 1.05rem; }
+.algo-note h4 { margin: 14px 0 6px; font-size: 0.85rem; color: var(--muted, #6b6258); text-transform: uppercase; letter-spacing: 0.04em; }
+.algo-intro { margin: 0 0 6px; color: var(--muted, #6b6258); font-size: 0.9rem; line-height: 1.6; }
+.algo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.algo-grid.algo-single { grid-template-columns: minmax(0, 1fr); }
+.algo-code {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #1e1b18;
+  color: #f3ede2;
+  font: 0.82rem/1.65 "Fira Code", Consolas, monospace;
+  white-space: pre;
+}
+.algo-js { background: #14212e; }
+
+.fc-svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+.fc-shape { stroke-width: 2; }
+.fc-term { fill: #ffe9b8; stroke: #e0a21a; }
+.fc-proc { fill: #e3eefa; stroke: #4b82b8; }
+.fc-io { fill: #e6f6e6; stroke: #4e9a55; }
+.fc-dec { fill: #ffe3d6; stroke: #e0612b; }
+.fc-text { fill: #2b2118; font: 600 12.5px Inter, system-ui, sans-serif; }
+.fc-label { fill: var(--muted, #6b6258); font: 700 11px Inter, system-ui, sans-serif; }
+.fc-edge { fill: none; stroke: #6b6258; stroke-width: 1.8; }
+.fc-dash { stroke-dasharray: 5 4; }
+.fc-arrowhead { fill: #6b6258; }
+:root[data-theme="dark"] .fc-edge { stroke: #cbbfae; }
+:root[data-theme="dark"] .fc-arrowhead { fill: #cbbfae; }
+:root[data-theme="dark"] .fc-label { fill: #cbbfae; }
+
+@media (max-width: 760px) {
+  .algo-grid { grid-template-columns: minmax(0, 1fr); }
+  .algo-note { padding: 14px; }
+}

@@ -1,0 +1,147 @@
+/* ===== Chibi interaktif (dipakai di dashboard, playground, login) ===== */
+.cb {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--cb-size, 96px);
+  height: var(--cb-size, 96px);
+  vertical-align: middle;
+}
+
+.cb-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+span.cb-btn { cursor: default; }
+
+.cb-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px rgba(75, 48, 26, 0.16));
+  transform-origin: 50% 90%;
+  user-select: none;
+  animation: cb-float 3.6s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cb-btn:focus-visible { outline: 3px solid var(--yellow, #ffb52f); outline-offset: 2px; }
+.cb:hover .cb-btn img { animation: cb-wiggle 0.7s ease-in-out; }
+
+.cb-cheer .cb-btn img { animation: cb-jump 1.1s ease-in-out infinite; }
+.cb-hop .cb-btn img { animation: cb-jump 0.55s ease-in-out 2; }
+.cb-sleep .cb-btn img { filter: grayscale(0.85) opacity(0.7); animation: cb-snooze 4s ease-in-out infinite; }
+
+.cb-zzz {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  font-size: calc(var(--cb-size, 96px) * 0.26);
+  animation: cb-zzz 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* gelembung ucapan */
+.cb-bubble {
+  position: absolute;
+  z-index: 6;
+  width: max-content;
+  max-width: 190px;
+  padding: 9px 13px;
+  border: 2px solid var(--yellow, #ffb52f);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+  box-shadow: 0 10px 22px rgba(75, 48, 26, 0.18);
+  color: var(--dark, #2b2118);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cb-bubble::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--surface, #fff);
+  border: 2px solid var(--yellow, #ffb52f);
+}
+.cb-open .cb-bubble { opacity: 1; }
+
+.cb-right .cb-bubble { top: 50%; left: 96%; transform: translateY(-50%) translateX(-8px) scale(0.88); transform-origin: left center; }
+.cb-right.cb-open .cb-bubble { transform: translateY(-50%) translateX(0) scale(1); }
+.cb-right .cb-bubble::after { top: 50%; left: -8px; border-right: 0; border-top: 0; transform: translateY(-50%) rotate(45deg); }
+
+.cb-left .cb-bubble { top: 50%; right: 96%; transform: translateY(-50%) translateX(8px) scale(0.88); transform-origin: right center; }
+.cb-left.cb-open .cb-bubble { transform: translateY(-50%) translateX(0) scale(1); }
+.cb-left .cb-bubble::after { top: 50%; right: -8px; border-left: 0; border-bottom: 0; transform: translateY(-50%) rotate(45deg); }
+
+.cb-top .cb-bubble { bottom: 100%; left: 50%; margin-bottom: 8px; transform: translateX(-50%) translateY(6px) scale(0.88); transform-origin: bottom center; }
+.cb-top.cb-open .cb-bubble { transform: translateX(-50%) translateY(0) scale(1); }
+.cb-top .cb-bubble::after { bottom: -8px; left: 50%; border-left: 0; border-top: 0; transform: translateX(-50%) rotate(45deg); }
+
+@keyframes cb-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes cb-wiggle { 0%,100% { transform: rotate(0) scale(1.05); } 25% { transform: rotate(-6deg) scale(1.08); } 75% { transform: rotate(6deg) scale(1.08); } }
+@keyframes cb-jump { 0%,100% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(0) scale(1.06, 0.92); } 50% { transform: translateY(-14px) scale(0.97, 1.04); } 80% { transform: translateY(0) scale(1.04, 0.95); } }
+@keyframes cb-snooze { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(2px) rotate(2deg); } }
+@keyframes cb-zzz { 0%,100% { opacity: 0.4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+
+/* ----- chibi di header halaman playground ----- */
+.playground-header { align-items: center; }
+.playground-header .cb-page { margin-right: 4px; }
+.playground-header .cb-page + div { flex: 1 1 240px; min-width: 0; }
+
+/* ----- chibi di kartu level (dashboard) ----- */
+.lesson-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+.lesson-main .lesson-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lesson-main .lesson-text p { flex: 1; }
+.lesson-main .cb { margin-top: -6px; }
+.lesson-done-star { position: absolute; top: -6px; left: -4px; font-size: 1.3rem; animation: cb-zzz 2.6s ease-in-out infinite; pointer-events: none; }
+
+/* ----- sapaan chibi di banner dashboard ----- */
+.dashboard-welcome .welcome-chibi { margin-left: auto; margin-right: -4px; }
+.dashboard-welcome .welcome-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+
+/* ----- chibi perayaan di halaman hasil ----- */
+.result-chibi { display: flex; justify-content: center; margin-bottom: 8px; }
+
+/* ----- trio chibi di halaman login ----- */
+.auth-chibis {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 16px 0 6px;
+}
+
+@media (max-width: 650px) {
+  .playground-header .cb-page { --cb-size: 64px !important; }
+  .lesson-main .cb { --cb-size: 76px !important; }
+  .dashboard-welcome .welcome-chibi { display: none; }
+  .cb-bubble { max-width: 150px; font-size: 0.74rem; }
+  /* di layar sempit gelembung muncul di atas agar tidak keluar layar */
+  .cb-right .cb-bubble, .cb-left .cb-bubble { top: auto; right: auto; bottom: 100%; left: 0; margin-bottom: 6px; transform: translateY(6px) scale(0.9); transform-origin: bottom left; }
+  .cb-right.cb-open .cb-bubble, .cb-left.cb-open .cb-bubble { transform: translateY(0) scale(1); }
+  .cb-right .cb-bubble::after, .cb-left .cb-bubble::after { top: auto; right: auto; bottom: -8px; left: 22px; border: 2px solid var(--yellow, #ffb52f); border-left: 0; border-top: 0; transform: rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-btn img, .cb:hover .cb-btn img, .cb-cheer .cb-btn img, .cb-hop .cb-btn img, .cb-sleep .cb-btn img, .cb-zzz, .lesson-done-star { animation: none; }
+  .cb-bubble { transition: none; }
+}
