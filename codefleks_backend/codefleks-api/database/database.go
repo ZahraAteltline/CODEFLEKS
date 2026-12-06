@@ -14,12 +14,19 @@ import (
 var DB *gorm.DB
 
 func InitDB() {
-	dsn := fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local",
+	host := config.GetEnv("DB_HOST", "127.0.0.1")
+	tlsParam := ""
+	if host != "127.0.0.1" && host != "localhost" {
+		tlsParam = "&tls=true"
+	}
+
+	dsn := fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local%s",
 		config.GetEnv("DB_USER", "root"),
 		config.GetEnv("DB_PASS", ""),
-		config.GetEnv("DB_HOST", "127.0.0.1"),
+		host,
 		config.GetEnv("DB_PORT", "3306"),
 		config.GetEnv("DB_NAME", "codefleks"),
+		tlsParam,
 	)
 
 	db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{})
