@@ -2,7 +2,7 @@
 
 Platform belajar web interaktif berbahasa Indonesia untuk pemula, terutama siswa SMA/SMK kelas X. Materinya mencakup HTML, CSS, dan JavaScript dalam 6 level dan 64 bab.
 
-> **Demo:** _isi tautan setelah dipublikasikan_
+> **Demo:** https://codefleks.pages.dev/#home
 
 ## Fitur
 
