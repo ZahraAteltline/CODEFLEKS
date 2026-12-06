@@ -25,7 +25,8 @@ func main() {
 	}))
 
 	routes.SetupRoutes(r)
-	r.Run(":" + config.GetEnv("APP_PORT", "3000"))
+	port := config.GetEnv("PORT", config.GetEnv("APP_PORT", "3000"))
+	r.Run(":" + port)
 }
 
 // allowedOrigins membaca CORS_ORIGINS (dipisah koma). Bawaan: alamat Vite di komputer lokal.

@@ -1,6 +1,8 @@
 package routes
 
 import (
+	"net/http"
+
 	"codefleks-api/controllers"
 	"codefleks-api/middlewares"
 
@@ -8,6 +10,14 @@ import (
 )
 
 func SetupRoutes(r *gin.Engine) {
+	// Health check untuk server hosting
+	r.GET("/", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{
+			"status": "ok",
+			"app":    "codefleks-api",
+		})
+	})
+
 	api := r.Group("/api")
 
 	// publik
