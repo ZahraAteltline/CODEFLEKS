@@ -1,0 +1,2453 @@
+{
+  "info": {
+    "name": "CODEFLEKS API",
+    "description": "REST API CODEFLEKS (Go + Gin + GORM). Jalankan folder **1. Autentikasi** lebih dulu (Login siswa/guru/admin) agar variabel `token` terisi. Panduan lengkap: lihat README.md di folder docs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "token_siswa",
+      "value": ""
+    },
+    {
+      "key": "token_guru",
+      "value": ""
+    },
+    {
+      "key": "token_admin",
+      "value": ""
+    },
+    {
+      "key": "user_id",
+      "value": ""
+    },
+    {
+      "key": "guru_code",
+      "value": ""
+    },
+    {
+      "key": "siswa_email",
+      "value": "budi@example.com"
+    },
+    {
+      "key": "siswa_password",
+      "value": "rahasia123"
+    },
+    {
+      "key": "guru_email",
+      "value": "guru@example.com"
+    },
+    {
+      "key": "guru_password",
+      "value": "rahasia123"
+    },
+    {
+      "key": "admin_email",
+      "value": "admin@codefleks.id"
+    },
+    {
+      "key": "admin_password",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Health Check",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": []
+            },
+            "description": "Memeriksa server hidup. Berada di luar prefix `/api`, tanpa autentikasi.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": []
+                },
+                "description": "Memeriksa server hidup. Berada di luar prefix `/api`, tanpa autentikasi.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"ok\",\n  \"app\": \"codefleks-api\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1. Autentikasi (publik)",
+      "item": [
+        {
+          "name": "Register siswa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Mendaftar akun. `username` min 3 karakter, `email` valid dan unik, `password` min 6. `role` opsional: `siswa` (bawaan) atau `guru`. Peran `admin` ditolak validasi (400). Registrasi **tidak** mengembalikan token; frontend lalu memanggil Login.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"budi\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"rahasia123\",\n  \"role\": \"siswa\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/auth/register",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Mendaftar akun. `username` min 3 karakter, `email` valid dan unik, `password` min 6. `role` opsional: `siswa` (bawaan) atau `guru`. Peran `admin` ditolak validasi (400). Registrasi **tidak** mengembalikan token; frontend lalu memanggil Login.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"budi\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"rahasia123\",\n  \"role\": \"siswa\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"message\": \"Registrasi berhasil\",\n  \"data\": {\n    \"id\": 2,\n    \"username\": \"budi\",\n    \"email\": \"budi@example.com\",\n    \"role\": \"siswa\",\n    \"avatar\": \"avatar1\",\n    \"gender\": \"\",\n    \"total_xp\": 0,\n    \"streak\": 0,\n    \"created_at\": \"2026-12-05T10:00:00+07:00\"\n  }\n}"
+            },
+            {
+              "name": "Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/auth/register",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Mendaftar akun. `username` min 3 karakter, `email` valid dan unik, `password` min 6. `role` opsional: `siswa` (bawaan) atau `guru`. Peran `admin` ditolak validasi (400). Registrasi **tidak** mengembalikan token; frontend lalu memanggil Login.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"budi\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"rahasia123\",\n  \"role\": \"siswa\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Key: 'RegisterRequest.Email' Error:Field validation for 'Email' failed on the 'email' tag\"\n}"
+            },
+            {
+              "name": "Conflict",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/auth/register",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Mendaftar akun. `username` min 3 karakter, `email` valid dan unik, `password` min 6. `role` opsional: `siswa` (bawaan) atau `guru`. Peran `admin` ditolak validasi (400). Registrasi **tidak** mengembalikan token; frontend lalu memanggil Login.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"budi\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"rahasia123\",\n  \"role\": \"siswa\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Username atau email sudah terdaftar\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register guru (dengan kode)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Jika `GURU_CODE` diisi di `.env` backend, `guru_code` wajib cocok (dibandingkan dengan `subtle.ConstantTimeCompare`). Jika kosong di `.env`, kode tidak diperiksa.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"bu_guru\",\n  \"email\": \"guru@example.com\",\n  \"password\": \"rahasia123\",\n  \"role\": \"guru\",\n  \"guru_code\": \"{{guru_code}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/auth/register",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Jika `GURU_CODE` diisi di `.env` backend, `guru_code` wajib cocok (dibandingkan dengan `subtle.ConstantTimeCompare`). Jika kosong di `.env`, kode tidak diperiksa.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"bu_guru\",\n  \"email\": \"guru@example.com\",\n  \"password\": \"rahasia123\",\n  \"role\": \"guru\",\n  \"guru_code\": \"{{guru_code}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"message\": \"Registrasi berhasil\",\n  \"data\": {\n    \"id\": 3,\n    \"username\": \"bu_guru\",\n    \"email\": \"guru@example.com\",\n    \"role\": \"guru\",\n    \"avatar\": \"avatar1\",\n    \"gender\": \"\",\n    \"total_xp\": 0,\n    \"streak\": 0,\n    \"created_at\": \"2026-12-05T10:00:00+07:00\"\n  }\n}"
+            },
+            {
+              "name": "Forbidden",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/auth/register",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Jika `GURU_CODE` diisi di `.env` backend, `guru_code` wajib cocok (dibandingkan dengan `subtle.ConstantTimeCompare`). Jika kosong di `.env`, kode tidak diperiksa.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"bu_guru\",\n  \"email\": \"guru@example.com\",\n  \"password\": \"rahasia123\",\n  \"role\": \"guru\",\n  \"guru_code\": \"{{guru_code}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Kode guru salah atau belum diisi\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login siswa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login dengan email dan password. Token JWT HS256 berlaku 24 jam (klaim `user_id`, `role`, `exp`). Skrip test menyimpan token ke variabel `token` dan `token_siswa`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{siswa_email}}\",\n  \"password\": \"{{siswa_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Login dengan email dan password. Token JWT HS256 berlaku 24 jam (klaim `user_id`, `role`, `exp`). Skrip test menyimpan token ke variabel `token` dan `token_siswa`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{siswa_email}}\",\n  \"password\": \"{{siswa_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"message\": \"Login berhasil\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n  \"user\": {\n    \"id\": 2,\n    \"username\": \"budi\",\n    \"email\": \"budi@example.com\",\n    \"role\": \"siswa\",\n    \"avatar\": \"avatar1\",\n    \"gender\": \"\",\n    \"total_xp\": 0,\n    \"streak\": 0,\n    \"created_at\": \"2026-12-05T10:00:00+07:00\"\n  }\n}"
+            },
+            {
+              "name": "Unauthorized",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Login dengan email dan password. Token JWT HS256 berlaku 24 jam (klaim `user_id`, `role`, `exp`). Skrip test menyimpan token ke variabel `token` dan `token_siswa`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{siswa_email}}\",\n  \"password\": \"{{siswa_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Email atau password salah\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "const res = pm.response.json();",
+                  "pm.collectionVariables.set(\"token\", res.token);",
+                  "pm.collectionVariables.set(\"token_siswa\", res.token);",
+                  "pm.collectionVariables.set(\"user_id\", res.user.id);",
+                  "pm.test(\"Token JWT diterima\", function () { pm.expect(res.token).to.be.a(\"string\").and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login guru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login akun guru. Menyimpan `token_guru`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{guru_email}}\",\n  \"password\": \"{{guru_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "const res = pm.response.json();",
+                  "pm.collectionVariables.set(\"token\", res.token);",
+                  "pm.collectionVariables.set(\"token_guru\", res.token);",
+                  "pm.collectionVariables.set(\"user_id\", res.user.id);",
+                  "pm.test(\"Token JWT diterima\", function () { pm.expect(res.token).to.be.a(\"string\").and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login akun admin awal (dibuat seeder dari `ADMIN_EMAIL`/`ADMIN_PASSWORD`; bila password kosong, acak dan dicetak sekali di log server). Menyimpan `token_admin`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "const res = pm.response.json();",
+                  "pm.collectionVariables.set(\"token\", res.token);",
+                  "pm.collectionVariables.set(\"token_admin\", res.token);",
+                  "pm.collectionVariables.set(\"user_id\", res.user.id);",
+                  "pm.test(\"Token JWT diterima\", function () { pm.expect(res.token).to.be.a(\"string\").and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Profil Pengguna (login)",
+      "item": [
+        {
+          "name": "Ambil profil saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/users/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            },
+            "description": "Profil pengguna dari token aktif."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/users/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                },
+                "description": "Profil pengguna dari token aktif."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"username\": \"budi\",\n    \"email\": \"budi@example.com\",\n    \"role\": \"siswa\",\n    \"avatar\": \"avatar1\",\n    \"gender\": \"\",\n    \"total_xp\": 0,\n    \"streak\": 0,\n    \"created_at\": \"2026-12-05T10:00:00+07:00\"\n  }\n}"
+            },
+            {
+              "name": "Unauthorized",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/users/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                },
+                "description": "Profil pengguna dari token aktif."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Token tidak ditemukan\"\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/users/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                },
+                "description": "Profil pengguna dari token aktif."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Pengguna tidak ditemukan\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah profil saya",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            },
+            "description": "Semua field opsional. `username` min 3, `password` min 6, `avatar` salah satu `avatar1|avatar2|avatar3`, `gender` salah satu `cewek|cowok`. Email tidak dapat diubah.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"budi_baru\",\n  \"avatar\": \"avatar2\",\n  \"gender\": \"cowok\",\n  \"password\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/users/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                },
+                "description": "Semua field opsional. `username` min 3, `password` min 6, `avatar` salah satu `avatar1|avatar2|avatar3`, `gender` salah satu `cewek|cowok`. Email tidak dapat diubah.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"budi_baru\",\n  \"avatar\": \"avatar2\",\n  \"gender\": \"cowok\",\n  \"password\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"message\": \"Profil diperbarui\",\n  \"data\": {\n    \"id\": 2,\n    \"username\": \"budi_baru\",\n    \"email\": \"budi@example.com\",\n    \"role\": \"siswa\",\n    \"avatar\": \"avatar2\",\n    \"gender\": \"cowok\",\n    \"total_xp\": 0,\n    \"streak\": 0,\n    \"created_at\": \"2026-12-05T10:00:00+07:00\"\n  }\n}"
+            },
+            {
+              "name": "Conflict",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/users/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                },
+                "description": "Semua field opsional. `username` min 3, `password` min 6, `avatar` salah satu `avatar1|avatar2|avatar3`, `gender` salah satu `cewek|cowok`. Email tidak dapat diubah.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"budi_baru\",\n  \"avatar\": \"avatar2\",\n  \"gender\": \"cowok\",\n  \"password\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Username sudah dipakai\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Badge saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/users/me/badges",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "me",
+                "badges"
+              ]
+            },
+            "description": "Daftar badge yang diraih, terbaru lebih dulu."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/users/me/badges",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me",
+                    "badges"
+                  ]
+                },
+                "description": "Daftar badge yang diraih, terbaru lebih dulu."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"user_id\": 2,\n      \"badge_id\": 1,\n      \"badge\": {\n        \"id\": 1,\n        \"name\": \"Level 1 Selesai\",\n        \"description\": \"Menyelesaikan semua materi dan tantangan Dasar HTML\",\n        \"icon_url\": \"\"\n      },\n      \"earned_at\": \"2026-12-05T11:00:00+07:00\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Jalur Belajar dan Bab (login)",
+      "item": [
+        {
+          "name": "Daftar level (status)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/levels",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "levels"
+              ]
+            },
+            "description": "Level 1 sampai 6 beserta `status` (`terkunci|berjalan|selesai`) berdasarkan tabel `user_progress`."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/levels",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "levels"
+                  ]
+                },
+                "description": "Level 1 sampai 6 beserta `status` (`terkunci|berjalan|selesai`) berdasarkan tabel `user_progress`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"order_no\": 1,\n      \"title\": \"Dasar HTML\",\n      \"description\": \"Pengenalan HTML, struktur halaman, heading, dan format teks\",\n      \"video_url\": \"\",\n      \"difficulty\": \"basic\",\n      \"status\": \"berjalan\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Progres bab dan level terbuka",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/learn/lessons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "learn",
+                "lessons"
+              ]
+            },
+            "description": "Dipakai frontend. `completed` = bab selesai, `unlocked_levels` = nomor level terbuka (dihitung dari bab selesai, tanpa memperhatikan peran), `lock_levels` = nilai `LOCK_LEVELS`."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/lessons",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "lessons"
+                  ]
+                },
+                "description": "Dipakai frontend. `completed` = bab selesai, `unlocked_levels` = nomor level terbuka (dihitung dari bab selesai, tanpa memperhatikan peran), `lock_levels` = nilai `LOCK_LEVELS`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"completed\": [\n      {\n        \"level_no\": 1,\n        \"lesson_id\": \"1\"\n      }\n    ],\n    \"unlocked_levels\": [\n      1\n    ],\n    \"lock_levels\": true\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Periksa kode bab",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/learn/lessons/check",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "learn",
+                "lessons",
+                "check"
+              ]
+            },
+            "description": "Memeriksa kode terhadap aturan validasi bab (tanpa menyimpan). `level_no` 1-20, `lesson_id` berupa string nomor bab, `code` maks 30.000 karakter. Siswa pada level terkunci mendapat 403; guru dan admin tidak dikunci.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"level_no\": 1,\n  \"lesson_id\": \"1\",\n  \"code\": \"<h1>Halo</h1>\\n<p>Paragraf satu</p>\\n<p>Paragraf dua</p>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/lessons/check",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "lessons",
+                    "check"
+                  ]
+                },
+                "description": "Memeriksa kode terhadap aturan validasi bab (tanpa menyimpan). `level_no` 1-20, `lesson_id` berupa string nomor bab, `code` maks 30.000 karakter. Siswa pada level terkunci mendapat 403; guru dan admin tidak dikunci.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"level_no\": 1,\n  \"lesson_id\": \"1\",\n  \"code\": \"<h1>Halo</h1>\\n<p>Paragraf satu</p>\\n<p>Paragraf dua</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"passed\": false,\n    \"results\": [\n      {\n        \"label\": \"Ada elemen <h1>\",\n        \"ok\": true\n      },\n      {\n        \"label\": \"Minimal 2 elemen <p>\",\n        \"ok\": false\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/lessons/check",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "lessons",
+                    "check"
+                  ]
+                },
+                "description": "Memeriksa kode terhadap aturan validasi bab (tanpa menyimpan). `level_no` 1-20, `lesson_id` berupa string nomor bab, `code` maks 30.000 karakter. Siswa pada level terkunci mendapat 403; guru dan admin tidak dikunci.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"level_no\": 1,\n  \"lesson_id\": \"1\",\n  \"code\": \"<h1>Halo</h1>\\n<p>Paragraf satu</p>\\n<p>Paragraf dua</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Data bab tidak valid\"\n}"
+            },
+            {
+              "name": "Forbidden",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/lessons/check",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "lessons",
+                    "check"
+                  ]
+                },
+                "description": "Memeriksa kode terhadap aturan validasi bab (tanpa menyimpan). `level_no` 1-20, `lesson_id` berupa string nomor bab, `code` maks 30.000 karakter. Siswa pada level terkunci mendapat 403; guru dan admin tidak dikunci.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"level_no\": 1,\n  \"lesson_id\": \"1\",\n  \"code\": \"<h1>Halo</h1>\\n<p>Paragraf satu</p>\\n<p>Paragraf dua</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Level ini masih terkunci. Selesaikan level sebelumnya dulu.\"\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/lessons/check",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "lessons",
+                    "check"
+                  ]
+                },
+                "description": "Memeriksa kode terhadap aturan validasi bab (tanpa menyimpan). `level_no` 1-20, `lesson_id` berupa string nomor bab, `code` maks 30.000 karakter. Siswa pada level terkunci mendapat 403; guru dan admin tidak dikunci.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"level_no\": 1,\n  \"lesson_id\": \"1\",\n  \"code\": \"<h1>Halo</h1>\\n<p>Paragraf satu</p>\\n<p>Paragraf dua</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Bab tidak ditemukan\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Ada hasil per kriteria\", function () { pm.expect(pm.response.json().data.results).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Selesaikan bab",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/learn/lessons/complete",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "learn",
+                "lessons",
+                "complete"
+              ]
+            },
+            "description": "Server memvalidasi ulang kode, mencatat penyelesaian di `lesson_completions`, menambah 20 XP (sekali per bab), memperbarui streak, dan memberi badge bila semua bab level selesai. Syarat video dan kuis hanya diperiksa di frontend.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"level_no\": 1,\n  \"lesson_id\": \"1\",\n  \"code\": \"<h1>Halo</h1>\\n<p>Paragraf satu</p>\\n<p>Paragraf dua</p>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/lessons/complete",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "lessons",
+                    "complete"
+                  ]
+                },
+                "description": "Server memvalidasi ulang kode, mencatat penyelesaian di `lesson_completions`, menambah 20 XP (sekali per bab), memperbarui streak, dan memberi badge bila semua bab level selesai. Syarat video dan kuis hanya diperiksa di frontend.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"level_no\": 1,\n  \"lesson_id\": \"1\",\n  \"code\": \"<h1>Halo</h1>\\n<p>Paragraf satu</p>\\n<p>Paragraf dua</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"already_done\": false,\n    \"xp_earned\": 20,\n    \"new_badge\": \"\",\n    \"level_completed\": false\n  }\n}"
+            },
+            {
+              "name": "Sudah pernah selesai",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/lessons/complete",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "lessons",
+                    "complete"
+                  ]
+                },
+                "description": "Server memvalidasi ulang kode, mencatat penyelesaian di `lesson_completions`, menambah 20 XP (sekali per bab), memperbarui streak, dan memberi badge bila semua bab level selesai. Syarat video dan kuis hanya diperiksa di frontend.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"level_no\": 1,\n  \"lesson_id\": \"1\",\n  \"code\": \"<h1>Halo</h1>\\n<p>Paragraf satu</p>\\n<p>Paragraf dua</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Sudah pernah selesai",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"already_done\": true,\n    \"xp_earned\": 0,\n    \"new_badge\": \"\"\n  }\n}"
+            },
+            {
+              "name": "Unprocessable Entity",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/lessons/complete",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "lessons",
+                    "complete"
+                  ]
+                },
+                "description": "Server memvalidasi ulang kode, mencatat penyelesaian di `lesson_completions`, menambah 20 XP (sekali per bab), memperbarui streak, dan memberi badge bila semua bab level selesai. Syarat video dan kuis hanya diperiksa di frontend.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"level_no\": 1,\n  \"lesson_id\": \"1\",\n  \"code\": \"<h1>Halo</h1>\\n<p>Paragraf satu</p>\\n<p>Paragraf dua</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Kode belum memenuhi syarat bab ini. Tekan Periksa Kode untuk melihat yang kurang.\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Tantangan Kode (login)",
+      "item": [
+        {
+          "name": "Jalur belajar lengkap",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/learn/path",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "learn",
+                "path"
+              ]
+            },
+            "description": "Level + materi + tantangan + status kelulusan. Hanya backend; belum dipakai UI frontend. Status level di sini berdasar kelulusan tantangan."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detail tantangan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/challenges/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "challenges",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Detail tantangan tanpa `validation_rules`. Siswa pada level terkunci mendapat 403."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/challenges/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "challenges",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Detail tantangan tanpa `validation_rules`. Siswa pada level terkunci mendapat 403."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"level_id\": 1,\n    \"order_no\": 1,\n    \"title\": \"Buat Heading Pertamamu\",\n    \"instructions\": \"Buat halaman dengan satu elemen <h1> dan satu <p>.\",\n    \"starter_code\": \"<!-- tulis kode di sini -->\",\n    \"xp_reward\": 10,\n    \"hint\": \"Gunakan <h1> untuk judul dan <p> untuk paragraf.\"\n  }\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/challenges/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "challenges",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Detail tantangan tanpa `validation_rules`. Siswa pada level terkunci mendapat 403."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Tantangan tidak ditemukan\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Kirim jawaban tantangan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/learn/challenges/:id/submit",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "learn",
+                "challenges",
+                ":id",
+                "submit"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Validasi otomatis, simpan riwayat di `submissions`. XP (`xp_reward`) hanya diberikan pada kelulusan pertama. Kode kosong atau lebih dari 30.000 karakter: 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"<h1>Halo</h1>\\n<p>Dunia</p>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/challenges/:id/submit",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "challenges",
+                    ":id",
+                    "submit"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Validasi otomatis, simpan riwayat di `submissions`. XP (`xp_reward`) hanya diberikan pada kelulusan pertama. Kode kosong atau lebih dari 30.000 karakter: 400.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"<h1>Halo</h1>\\n<p>Dunia</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"passed\": true,\n    \"results\": [\n      {\n        \"label\": \"Ada elemen <h1>\",\n        \"ok\": true\n      },\n      {\n        \"label\": \"Ada elemen <p>\",\n        \"ok\": true\n      }\n    ],\n    \"xp_earned\": 10,\n    \"new_badge\": \"\"\n  }\n}"
+            },
+            {
+              "name": "Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/challenges/:id/submit",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "challenges",
+                    ":id",
+                    "submit"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Validasi otomatis, simpan riwayat di `submissions`. XP (`xp_reward`) hanya diberikan pada kelulusan pertama. Kode kosong atau lebih dari 30.000 karakter: 400.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"<h1>Halo</h1>\\n<p>Dunia</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Kode kosong atau terlalu panjang\"\n}"
+            },
+            {
+              "name": "Forbidden",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/challenges/:id/submit",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "challenges",
+                    ":id",
+                    "submit"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Validasi otomatis, simpan riwayat di `submissions`. XP (`xp_reward`) hanya diberikan pada kelulusan pertama. Kode kosong atau lebih dari 30.000 karakter: 400.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"<h1>Halo</h1>\\n<p>Dunia</p>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Level ini masih terkunci\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Papan Peringkat (login)",
+      "item": [
+        {
+          "name": "Leaderboard Top 20 siswa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/leaderboard",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "leaderboard"
+              ]
+            },
+            "description": "Maksimal 20 akun berperan `siswa`, urut `total_xp` menurun lalu `id` menaik."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/leaderboard",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "leaderboard"
+                  ]
+                },
+                "description": "Maksimal 20 akun berperan `siswa`, urut `total_xp` menurun lalu `id` menaik."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 2,\n      \"username\": \"budi\",\n      \"avatar\": \"avatar1\",\n      \"gender\": \"cowok\",\n      \"total_xp\": 140\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Guru dan Admin",
+      "item": [
+        {
+          "name": "Daftar pengguna",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "description": "Hanya `guru` dan `admin` (middleware `RoleRequired`). Siswa mendapat 403 `Akses ditolak`. Gunakan token guru/admin."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/users",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                },
+                "description": "Hanya `guru` dan `admin` (middleware `RoleRequired`). Siswa mendapat 403 `Akses ditolak`. Gunakan token guru/admin."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 2,\n      \"username\": \"budi\",\n      \"email\": \"budi@example.com\",\n      \"role\": \"siswa\",\n      \"avatar\": \"avatar1\",\n      \"gender\": \"\",\n      \"total_xp\": 0,\n      \"streak\": 0,\n      \"created_at\": \"2026-12-05T10:00:00+07:00\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/users",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                },
+                "description": "Hanya `guru` dan `admin` (middleware `RoleRequired`). Siswa mendapat 403 `Akses ditolak`. Gunakan token guru/admin."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Akses ditolak\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Progres siswa (stub)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/learn/students",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "learn",
+                "students"
+              ]
+            },
+            "description": "**Belum lengkap:** controller hanya mengembalikan pesan statis, tanpa array progres, sehingga kolom Progres Bab di UI tampil `-`."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/learn/students",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "learn",
+                    "students"
+                  ]
+                },
+                "description": "**Belum lengkap:** controller hanya mengembalikan pesan statis, tanpa array progres, sehingga kolom Progres Bab di UI tampil `-`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"message\": \"Berhasil mengambil data progress student\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Khusus Admin",
+      "item": [
+        {
+          "name": "Ubah peran pengguna",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/:id/role",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id",
+                "role"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "`role` wajib salah satu `siswa|guru|admin`. Ubah variabel path `id` ke ID target. Hanya admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"guru\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/users/:id/role",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    ":id",
+                    "role"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "`role` wajib salah satu `siswa|guru|admin`. Ubah variabel path `id` ke ID target. Hanya admin.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"role\": \"guru\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"message\": \"Role diperbarui\"\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/users/:id/role",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    ":id",
+                    "role"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "`role` wajib salah satu `siswa|guru|admin`. Ubah variabel path `id` ke ID target. Hanya admin.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"role\": \"guru\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Pengguna tidak ditemukan\"\n}"
+            },
+            {
+              "name": "Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/users/:id/role",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    ":id",
+                    "role"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "`role` wajib salah satu `siswa|guru|admin`. Ubah variabel path `id` ke ID target. Hanya admin.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"role\": \"guru\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Akses ditolak\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hapus pengguna",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/users/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Menghapus akun beserta data terkait (ON DELETE CASCADE). Tidak dapat dibatalkan. Hanya admin."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/users/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Menghapus akun beserta data terkait (ON DELETE CASCADE). Tidak dapat dibatalkan. Hanya admin."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"message\": \"Pengguna dihapus\"\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/users/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Menghapus akun beserta data terkait (ON DELETE CASCADE). Tidak dapat dibatalkan. Hanya admin."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Pengguna tidak ditemukan\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
